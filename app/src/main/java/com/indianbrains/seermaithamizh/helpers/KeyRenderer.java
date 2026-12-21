@@ -8,15 +8,14 @@ import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.inputmethodservice.Keyboard;
 import android.util.LruCache;
 
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.indianbrains.seermaithamizh.R;
+import com.indianbrains.seermaithamizh.uiutils.CustomKeyboard;
 
-@SuppressWarnings("deprecation")
 public class KeyRenderer {
     private final Paint paint;
     private final Context context;
@@ -25,7 +24,7 @@ public class KeyRenderer {
     private int initSize;
     private int textSize;
 
-    public KeyRenderer(Context context, Keyboard.Key key) {
+    public KeyRenderer(Context context, CustomKeyboard.Key key) {
         this.context = context;
         this.paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         this.iconCache = new LruCache<>(200);
@@ -35,7 +34,7 @@ public class KeyRenderer {
         calculateInitSize(key);
     }
 
-    private void calculateInitSize(Keyboard.Key key) {
+    private void calculateInitSize(CustomKeyboard.Key key) {
         final String text = "க";
         int size = 100;
         paint.setTextSize(size);
@@ -125,7 +124,7 @@ public class KeyRenderer {
         return result;
     }
 
-    public void drawKeyLabel(Keyboard.Key key, boolean applyColor) {
+    public void drawKeyLabel(CustomKeyboard.Key key, boolean applyColor) {
         if (key.label == null || key.label.length() == 0) return;
 
         String label = key.label.toString();

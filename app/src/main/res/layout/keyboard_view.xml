@@ -42,7 +42,7 @@
 
     </LinearLayout>
 
-    <android.inputmethodservice.KeyboardView
+    <com.indianbrains.seermaithamizh.uiutils.CustomKeyboardView
         android:id="@+id/keyboardView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -52,7 +52,7 @@
         android:keyTextColor="@android:color/black"
         android:keyTextSize="20sp"
         android:paddingVertical="8dp">
-    </android.inputmethodservice.KeyboardView>
+    </com.indianbrains.seermaithamizh.uiutils.CustomKeyboardView>
 
     <androidx.emoji2.emojipicker.EmojiPickerView
         android:id="@+id/emojiPickerView"

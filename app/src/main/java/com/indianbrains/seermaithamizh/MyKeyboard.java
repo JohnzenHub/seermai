@@ -3,10 +3,9 @@ package com.indianbrains.seermaithamizh;
 
 import android.annotation.SuppressLint;
 import android.inputmethodservice.InputMethodService;
-import android.inputmethodservice.Keyboard;
-import android.inputmethodservice.KeyboardView;
 import android.media.AudioManager;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -16,7 +15,6 @@ import android.widget.LinearLayout;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.emoji2.emojipicker.EmojiPickerView;
 
-import com.zera.seermaithamizh.voice.VoiceInputManager;
 import com.indianbrains.seermaithamizh.constants.KeyConstants;
 import com.indianbrains.seermaithamizh.features.EmojiManager;
 import com.indianbrains.seermaithamizh.features.SuggestionManager;
@@ -24,24 +22,24 @@ import com.indianbrains.seermaithamizh.features.VoiceTypingManager;
 import com.indianbrains.seermaithamizh.helpers.KeyRenderer;
 import com.indianbrains.seermaithamizh.helpers.MyLogger;
 import com.indianbrains.seermaithamizh.uiutils.MyImageView;
+import com.indianbrains.seermaithamizh.uiutils.CustomKeyboard;
+import com.indianbrains.seermaithamizh.uiutils.CustomKeyboardView;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@SuppressWarnings("deprecation")
-public class MyKeyboard extends InputMethodService implements KeyboardView.OnKeyboardActionListener {
+public class MyKeyboard extends InputMethodService implements CustomKeyboardView.OnKeyboardActionListener {
     private static final String TAG = "MyKeyboard";
-    private VoiceInputManager voiceInputManager;
-    private final Handler handler = new Handler();
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private enum KeyboardLayout {THAMIZH, ENGLISH, SYMBOL, SPECIAL}
     private KeyboardLayout kbType = KeyboardLayout.THAMIZH;
     private InputConnection inputConnection;
-    private KeyboardView keyboardView;
-    private Keyboard keyboard;
+    private CustomKeyboardView keyboardView;
+    private CustomKeyboard keyboard;
     private KeyRenderer keyRenderer;
-    private List<Keyboard.Key> keyList;
+    private List<CustomKeyboard.Key> keyList;
     private ExecutorService executorService;
     private VoiceTypingManager voiceTypingManager;
     private SuggestionManager suggestionManager;
@@ -56,23 +54,6 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     @SuppressLint("InflateParams")
     @Override
     public View onCreateInputView() {
-        voiceInputManager = new VoiceInputManager(this);
-        voiceInputManager.setListener(new VoiceInputManager.Listener() {
-            @Override public void onPartial(String text) { /* optional: show in layoutSuggestions */ }
-            @Override public void onResult(String text) {
-                InputConnection ic = getCurrentInputConnection();
-                if (ic != null && text != null && !text.isEmpty()) ic.commitText(text, 1);
-                voiceInputManager.cancel();
-            }
-            @Override public void onError(String message) {
-                android.widget.Toast.makeText(MyKeyboard.this, message, android.widget.Toast.LENGTH_SHORT).show();
-            }
-            @Override public void onPermissionDenied() {
-                // launch VoicePermissionActivity, or show a Toast
-                android.widget.Toast.makeText(MyKeyboard.this, "Microphone permission needed", android.widget.Toast.LENGTH_SHORT).show();
-            }
-        });
-
         inputView = getLayoutInflater().inflate(R.layout.keyboard_view, null);
         keyboardView = inputView.findViewById(R.id.keyboardView);
         layoutSuggestions = inputView.findViewById(R.id.layoutSuggestions);
@@ -84,7 +65,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
         if (shiftDeleteKeyHandler == null)
             shiftDeleteKeyHandler = new ShiftDeleteKeyHandler(this);
 
-        keyboard = new Keyboard(this, R.xml.keyboard_thamizh);
+        keyboard = new CustomKeyboard(this, R.xml.keyboard_thamizh);
         keyboardView.setKeyboard(keyboard);
         keyboardView.setOnKeyboardActionListener(this);
         keyList = keyboard.getKeys();
@@ -147,7 +128,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
             switchLanguage();
         } else if (primaryCode == KeyConstants.SWITCH_SYMBOL) {
             loadSymbolKeyboard();
-        } else if (primaryCode == Keyboard.KEYCODE_DELETE) {
+        } else if (primaryCode == CustomKeyboard.KEYCODE_DELETE) {
             shiftDeleteKeyHandler.doDelete(kbType == KeyboardLayout.ENGLISH);
         } else {
             switch (kbType) {
@@ -170,10 +151,10 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     private void playClick(int primaryCode) {
         AudioManager audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         switch (primaryCode) {
-            case Keyboard.KEYCODE_DONE:
+            case CustomKeyboard.KEYCODE_DONE:
                 audioManager.playSoundEffect(AudioManager.FX_KEYPRESS_RETURN);
                 break;
-            case Keyboard.KEYCODE_DELETE:
+            case CustomKeyboard.KEYCODE_DELETE:
                 audioManager.playSoundEffect(AudioManager.FX_KEYPRESS_DELETE);
                 break;
             case KeyConstants.ASCII_SPACE:
@@ -194,7 +175,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     }
 
     private void loadThamizhKeyboard() {
-        keyboard = new Keyboard(this, R.xml.keyboard_thamizh);
+        keyboard = new CustomKeyboard(this, R.xml.keyboard_thamizh);
         keyboardView.setKeyboard(keyboard);
         setInputView(inputView);
         keyList = keyboard.getKeys();
@@ -205,7 +186,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     }
 
     private void loadSpecialKeyboard(int primaryCode) {
-        keyboard = new Keyboard(this, R.xml.keyboard_special);
+        keyboard = new CustomKeyboard(this, R.xml.keyboard_special);
         keyboardView.setKeyboard(keyboard);
         setInputView(inputView);
         keyList = keyboard.getKeys();
@@ -215,7 +196,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     }
 
     private void loadEnglishKeyboard() {
-        keyboard = new Keyboard(this, R.xml.keyboard_english);
+        keyboard = new CustomKeyboard(this, R.xml.keyboard_english);
         keyboardView.setKeyboard(keyboard);
         keyList = keyboard.getKeys();
         setInputView(inputView);
@@ -225,7 +206,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     }
 
     private void loadSymbolKeyboard() {
-        keyboard = new Keyboard(this, R.xml.keyboard_symbols);
+        keyboard = new CustomKeyboard(this, R.xml.keyboard_symbols);
         keyboardView.setKeyboard(keyboard);
         setInputView(inputView);
         keyList = keyboard.getKeys();
@@ -252,7 +233,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
             loadConsonants(primaryCode);
         } else {
             switch (primaryCode) {
-                case Keyboard.KEYCODE_DONE:
+                case CustomKeyboard.KEYCODE_DONE:
                     processEnter();
                     loadVowels();
                     break;
@@ -303,7 +284,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
 
     private void processSpecialInput(int primaryCode, int[] keyCodes) {
         switch (primaryCode) {
-            case Keyboard.KEYCODE_DONE:
+            case CustomKeyboard.KEYCODE_DONE:
                 processEnter();
                 loadThamizhKeyboard();
                 break;
@@ -328,10 +309,10 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
 
     private void processEnglishInput(int primaryCode) {
         switch (primaryCode) {
-            case Keyboard.KEYCODE_DONE:
+            case CustomKeyboard.KEYCODE_DONE:
                 processEnter();
                 break;
-            case Keyboard.KEYCODE_SHIFT:
+            case CustomKeyboard.KEYCODE_SHIFT:
                 break;
             default:
                 char code = (char) primaryCode;
@@ -362,7 +343,7 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
 
     private void processSymbolInput(int primaryCode) {
         switch (primaryCode) {
-            case Keyboard.KEYCODE_DONE:
+            case CustomKeyboard.KEYCODE_DONE:
                 processEnter();
                 break;
             case KeyConstants.SWITCH_RETURN:
@@ -559,42 +540,42 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     }
 
     private void updateKey(int index, int code) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.label = buildLabel(code);
         key.codes = new int[]{code};
         keyRenderer.drawKeyLabel(key, isVowel(code));
     }
 
     private void updateKey(int index, int code1, int code2) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.label = buildLabel(code1, code2);
         key.codes = new int[]{code1, code2};
         keyRenderer.drawKeyLabel(key, isVowelSign(code2));
     }
 
     private void updateKey(int index, int code1, int code2, int code3) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.label = buildLabel(code1, code2, code3);
         key.codes = new int[]{code1, code2, code3};
         keyRenderer.drawKeyLabel(key, false);
     }
 
     private void updateKey14(int code) {
-        Keyboard.Key key = keyList.get(14);
+        CustomKeyboard.Key key = keyList.get(14);
         key.label = buildLabel(code);
         key.codes = new int[]{code};
         keyRenderer.drawKeyLabel(key, true);
     }
 
     private void updateAuKey(int index, int code, int specialLetter) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.label = buildLabel(code, specialLetter, KeyConstants.CONSONANT_VA, KeyConstants.VOWEL_SIGN_MEI);
         key.codes = new int[]{code, specialLetter, KeyConstants.CONSONANT_VA, KeyConstants.VOWEL_SIGN_MEI};
         keyRenderer.drawKeyLabel(key, false);
     }
 
     private void updateAuKey(int index, int code) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.label = buildLabel(code, KeyConstants.CONSONANT_VA, KeyConstants.VOWEL_SIGN_MEI);
         key.codes = new int[]{code, KeyConstants.CONSONANT_VA, KeyConstants.VOWEL_SIGN_MEI};
         keyRenderer.drawKeyLabel(key, true);
@@ -602,14 +583,14 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
 
     private void updateAuKey() {
         int index = 39;
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.codes = new int[]{2964};
         key.icon = keyRenderer.getIconImage(R.drawable.letter_au, key.width, key.height);
         key.label = null;
     }
 
     private void updateSpecialLetter(int index, int drawableId) {
-        Keyboard.Key key = keyList.get(index);
+        CustomKeyboard.Key key = keyList.get(index);
         key.icon = keyRenderer.getIconImage(drawableId, key.width, key.height);
         key.label = null;
     }
@@ -653,30 +634,6 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
         return code >= KeyConstants.VOWEL_SIGN_AA && code <= KeyConstants.VOWEL_SIGN_MEI;
     }
 
-    @Override
-    public void swipeLeft() {
-
-    }
-
-    @Override
-    public void swipeRight() {
-
-    }
-
-    @Override
-    public void swipeUp() {
-
-    }
-
-    @Override
-    public void swipeDown() {
-
-    }
-
-    @Override
-    public void onText(CharSequence text) {
-
-    }
 
     @Override
     public void onDestroy() {

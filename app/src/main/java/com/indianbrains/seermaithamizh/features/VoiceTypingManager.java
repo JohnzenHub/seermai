@@ -57,8 +57,12 @@ public class VoiceTypingManager {
         speechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         speechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, isThamizh ? "ta-IN" : "en-IN");
         imgVoice.setOnClickListener(v -> {
-            if (voiceInputManager.isListening()) voiceInputManager.stop();
-            else voiceInputManager.start();
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                if (NetworkUtils.isNetworkAvailable(context)) {
+                    speechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, isThamizh ? "ta-IN" : "en-IN");
+                    speechRecognizer.startListening(speechRecognizerIntent);
+                }
+            }
         });
     }
 

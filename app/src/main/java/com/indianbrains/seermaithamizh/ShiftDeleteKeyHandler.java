@@ -1,12 +1,12 @@
 package com.indianbrains.seermaithamizh;
 
-import android.inputmethodservice.Keyboard;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.inputmethod.InputConnection;
 
 import com.indianbrains.seermaithamizh.helpers.MyLogger;
 import com.indianbrains.seermaithamizh.uiutils.WebViewSelectionListener;
+import com.indianbrains.seermaithamizh.uiutils.CustomKeyboard;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -24,14 +24,13 @@ import java.util.concurrent.Executors;
  * - Uses an ExecutorService to perform background tasks like input context analysis.
  * - Posts UI updates to the main thread via a dedicated Handler.
  */
-@SuppressWarnings("deprecation")
 public class ShiftDeleteKeyHandler {
     private static final String TAG = "ShiftDeleteKeyHandler";
     private static final int LONG_PRESS_DELAY = 500;
     private static final int LONG_PRESS_REPEAT_INTERVAL = 50;
 
     private final MyKeyboard myKeyboard;
-    private final Handler handler = new Handler();
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -50,10 +49,10 @@ public class ShiftDeleteKeyHandler {
      * Call this when a key is pressed.
      */
     public void onPress(int primaryCode) {
-        if (primaryCode == Keyboard.KEYCODE_DELETE) {
+        if (primaryCode == CustomKeyboard.KEYCODE_DELETE) {
             // Start the long-press handler with an initial delay
             handler.postDelayed(deleteKeyRunnable, LONG_PRESS_DELAY);
-        } else if (primaryCode == Keyboard.KEYCODE_SHIFT) {
+        } else if (primaryCode == CustomKeyboard.KEYCODE_SHIFT) {
             // Start a timer to detect long press
             handler.postDelayed(longPressRunnable, LONG_PRESS_DELAY);
         }
@@ -63,10 +62,10 @@ public class ShiftDeleteKeyHandler {
      * Call this when a key is released.
      */
     public void onRelease(int primaryCode) {
-        if (primaryCode == Keyboard.KEYCODE_DELETE) {
+        if (primaryCode == CustomKeyboard.KEYCODE_DELETE) {
             // Stop the long-press handler
             handler.removeCallbacks(deleteKeyRunnable);
-        } else if (primaryCode == Keyboard.KEYCODE_SHIFT) {
+        } else if (primaryCode == CustomKeyboard.KEYCODE_SHIFT) {
             // Cancel the long press timer
             handler.removeCallbacks(longPressRunnable);
             doShiftKeyProcess();
@@ -91,7 +90,7 @@ public class ShiftDeleteKeyHandler {
     private final Runnable longPressRunnable = () -> {
         isLongPress = true;
         isCalledProgrammatically = true;
-        onRelease(Keyboard.KEYCODE_SHIFT);
+        onRelease(CustomKeyboard.KEYCODE_SHIFT);
     };
 
     private void doShiftKeyProcess() {

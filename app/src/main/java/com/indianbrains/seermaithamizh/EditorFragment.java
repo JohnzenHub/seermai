@@ -32,6 +32,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.os.BundleCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
@@ -124,10 +125,7 @@ public class EditorFragment extends Fragment {
         // Check if there are arguments passed to the Fragment
         if (getArguments() != null) {
             Uri fileUri;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                fileUri = getArguments().getParcelable("fileUri", Uri.class);
-            else
-                fileUri = getArguments().getParcelable("fileUri");
+            fileUri = BundleCompat.getParcelable(getArguments(), "fileUri", Uri.class);
 
             if (fileUri != null) {
                 MyLogger.d(TAG, "onCreate(): MIME_TYPE = " + getMimeType(fileUri));
@@ -253,10 +251,7 @@ public class EditorFragment extends Fragment {
         if (savedInstanceState != null && savedInstanceState.containsKey("FILE_CONTENT")) {
             mEditor.setHtml(savedInstanceState.getString("FILE_CONTENT"));
             txtDocName.setText(savedInstanceState.getString("TITLE"));
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                fileUri = savedInstanceState.getParcelable("FILE_PATH", Uri.class);
-            else
-                fileUri = savedInstanceState.getParcelable("FILE_PATH");
+            fileUri = BundleCompat.getParcelable(savedInstanceState, "FILE_PATH", Uri.class);
         }
     }
 

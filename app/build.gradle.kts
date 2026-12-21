@@ -41,12 +41,12 @@ android {
 }
 
 dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("com.google.android.material:material:1.13.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.navigation:navigation-fragment:2.9.4")
     implementation("androidx.navigation:navigation-ui:2.9.4")
-    implementation("com.github.blennerSilva:AwesomeDialog:2.0.6")
     implementation(project(mapOf("path" to ":richeditor")))
     implementation("androidx.emoji2:emoji2-emojipicker:1.6.0")
     testImplementation("junit:junit:4.13.2")
