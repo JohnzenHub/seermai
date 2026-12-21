@@ -1,4 +1,4 @@
-package com.zera.seermaithamizh.voice
+package com.indianbrains.seermaithamizh.voice
 
 sealed interface VoiceState {
     data object Idle : VoiceState

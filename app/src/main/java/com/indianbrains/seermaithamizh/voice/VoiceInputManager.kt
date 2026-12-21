@@ -1,4 +1,4 @@
-package com.zera.seermaithamizh.voice
+package com.indianbrains.seermaithamizh.voice
 
 import android.content.Context
 import android.content.Intent
