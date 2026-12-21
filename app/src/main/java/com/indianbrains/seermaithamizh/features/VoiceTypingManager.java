@@ -56,6 +56,10 @@ public class VoiceTypingManager {
         speechRecognizerIntent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         speechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         speechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, isThamizh ? "ta-IN" : "en-IN");
+        imgVoice.setOnClickListener(v -> {
+            if (voiceInputManager.isListening()) voiceInputManager.stop();
+            else voiceInputManager.start();
+        });
     }
 
     public void setThamizhEnabled(boolean isThamizh) {

@@ -1,5 +1,6 @@
 package com.indianbrains.seermaithamizh;
 
+
 import android.annotation.SuppressLint;
 import android.inputmethodservice.InputMethodService;
 import android.inputmethodservice.Keyboard;
@@ -15,6 +16,7 @@ import android.widget.LinearLayout;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.emoji2.emojipicker.EmojiPickerView;
 
+import com.zera.seermaithamizh.voice.VoiceInputManager;
 import com.indianbrains.seermaithamizh.constants.KeyConstants;
 import com.indianbrains.seermaithamizh.features.EmojiManager;
 import com.indianbrains.seermaithamizh.features.SuggestionManager;
@@ -31,6 +33,7 @@ import java.util.concurrent.Executors;
 @SuppressWarnings("deprecation")
 public class MyKeyboard extends InputMethodService implements KeyboardView.OnKeyboardActionListener {
     private static final String TAG = "MyKeyboard";
+    private VoiceInputManager voiceInputManager;
     private final Handler handler = new Handler();
     private enum KeyboardLayout {THAMIZH, ENGLISH, SYMBOL, SPECIAL}
     private KeyboardLayout kbType = KeyboardLayout.THAMIZH;
@@ -53,6 +56,23 @@ public class MyKeyboard extends InputMethodService implements KeyboardView.OnKey
     @SuppressLint("InflateParams")
     @Override
     public View onCreateInputView() {
+        voiceInputManager = new VoiceInputManager(this);
+        voiceInputManager.setListener(new VoiceInputManager.Listener() {
+            @Override public void onPartial(String text) { /* optional: show in layoutSuggestions */ }
+            @Override public void onResult(String text) {
+                InputConnection ic = getCurrentInputConnection();
+                if (ic != null && text != null && !text.isEmpty()) ic.commitText(text, 1);
+                voiceInputManager.cancel();
+            }
+            @Override public void onError(String message) {
+                android.widget.Toast.makeText(MyKeyboard.this, message, android.widget.Toast.LENGTH_SHORT).show();
+            }
+            @Override public void onPermissionDenied() {
+                // launch VoicePermissionActivity, or show a Toast
+                android.widget.Toast.makeText(MyKeyboard.this, "Microphone permission needed", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+
         inputView = getLayoutInflater().inflate(R.layout.keyboard_view, null);
         keyboardView = inputView.findViewById(R.id.keyboardView);
         layoutSuggestions = inputView.findViewById(R.id.layoutSuggestions);

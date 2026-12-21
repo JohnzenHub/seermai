@@ -21,6 +21,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
+import com.zera.seermaithamizh.share.ShareManager;
 import com.google.android.material.navigation.NavigationView;
 import com.indianbrains.seermaithamizh.constants.AppConstants;
 
