@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:columnCount="4"
+    android:rowCount="4"
+    android:padding="8dp"
+    android:layout_gravity="center"
+    tools:context=".uiutils.ColorPaletteDialog">
+
+    <TextView
+        android:id="@+id/tvColor1"
+        style="@style/ColorButtonStyle"
+        android:background="#FF0000"
+        android:tag="#FF0000" />
+
+    <TextView
+        android:id="@+id/tvColor2"
+        style="@style/ColorButtonStyle"
+        android:background="#FF00FF"
+        android:tag="#FF00FF" />
+
+    <TextView
+        android:id="@+id/tvColor3"
+        style="@style/ColorButtonStyle"
+        android:background="#FF5722"
+        android:tag="#FF5722" />
+
+    <TextView
+        android:id="@+id/tvColor4"
+        style="@style/ColorButtonStyle"
+        android:background="#FF9800"
+        android:tag="#FF9800" />
+
+    <TextView
+        android:id="@+id/tvColor5"
+        style="@style/ColorButtonStyle"
+        android:background="#00FF00"
+        android:tag="#00FF00"/>
+
+    <TextView
+        android:id="@+id/tvColor6"
+        style="@style/ColorButtonStyle"
+        android:background="#FFFF00"
+        android:tag="#FFFF00"/>
+
+    <TextView
+        android:id="@+id/tvColor7"
+        style="@style/ColorButtonStyle"
+        android:background="#8BC34A"
+        android:tag="#8BC34A"/>
+
+    <TextView
+        android:id="@+id/tvColor8"
+        style="@style/ColorButtonStyle"
+        android:background="#009688"
+        android:tag="#009688"/>
+
+    <TextView
+        android:id="@+id/tvColor9"
+        style="@style/ColorButtonStyle"
+        android:background="#0000FF"
+        android:tag="#0000FF"/>
+
+    <TextView
+        android:id="@+id/tvColor10"
+        style="@style/ColorButtonStyle"
+        android:background="#00FFFF"
+        android:tag="#00FFFF"/>
+
+    <TextView
+        android:id="@+id/tvColor11"
+        style="@style/ColorButtonStyle"
+        android:background="#03A9F4"
+        android:tag="#03A9F4" />
+
+    <TextView
+        android:id="@+id/tvColor12"
+        style="@style/ColorButtonStyle"
+        android:background="#00BCD4"
+        android:tag="#00BCD4" />
+
+    <TextView
+        android:id="@+id/tvColor13"
+        style="@style/ColorButtonStyle"
+        android:background="#000000"
+        android:tag="#000000" />
+
+    <TextView
+        android:id="@+id/tvColor14"
+        style="@style/ColorButtonStyle"
+        android:background="#808080"
+        android:tag="#808080" />
+
+    <TextView
+        android:id="@+id/tvColor15"
+        style="@style/ColorButtonStyle"
+        android:background="#D3D3D3"
+        android:tag="#D3D3D3" />
+
+    <TextView
+        android:id="@+id/tvColor16"
+        style="@style/ColorButtonStyle"
+        android:background="@drawable/color_white"
+        android:tag="#FFFFFF" />
+</GridLayout>

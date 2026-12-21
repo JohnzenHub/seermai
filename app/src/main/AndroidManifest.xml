@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.indianbrains.seermaithamizh">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SeermaiThamizh"
+        tools:targetApi="33">
+
+        <activity
+            android:name="com.indianbrains.seermaithamizh.MainActivity"
+            android:exported="true"
+            android:label="@string/app_label"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="stateVisible|adjustResize">
+
+            <!-- Main activity filter to launch the app -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Intent filter for handling files shared from other apps like WhatsApp -->
+            <!-- Apps like WhatsApp don't always provide extensions, so this handles files without extensions -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <!-- Match any content with octet-stream MIME type (generic binary data) -->
+                <data android:mimeType="application/octet-stream" android:scheme="content" />
+            </intent-filter>
+
+            <!-- Intent filter for handling custom .stf files shared from file explorers -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <!-- Handle files with .stf extension -->
+                <data android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.stf" android:scheme="content" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.indianbrains.seermaithamizh.MyKeyboard"
+            android:exported="true"
+            android:label="@string/service_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name="com.indianbrains.seermaithamizh.uiutils.VoicePermissionActivity"
+            android:exported="false"
+            android:noHistory="true"
+            android:label="@string/voice_typing"
+            android:theme="@style/DialogStyle" />
+    </application>
+
+</manifest>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Seermai-Thamizh</string>
+    <string name="service_name">சீர்மை-தமிழ்</string>
+    <string name="seermai_thamizh">சீர்மை-தமிழ்</string>
+    <string name="app_label">சீர்மைதமிழ்</string>
+    <string name="keyboard">விசைப்பலகை</string>
+    <string name="type_here">இங்கே தட்டச்சு செய்யலாம்!</string>
+    <string name="logo">Logo</string>
+    <string name="typing">தட்டச்சு</string>
+    <string name="text_desc">உரை விளக்கம்</string>
+    <string name="table_desc">அட்டவணை விளக்கம்</string>
+    <string name="kb_mgmt">விசைப்பலகை நிர்வாகம்</string>
+    <string name="kb_selection">விசைப்பலகை தேர்வு</string>
+
+    <string name="untitled">Untitled</string>
+    <string name="open">Open</string>
+    <string name="save">Save</string>
+    <string name="print">Print</string>
+    <string name="share">Share</string>
+    <string name="close">Close</string>
+
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="underline">Underline</string>
+    <string name="txt_color">Text Color</string>
+    <string name="bg_color">Background Color</string>
+    <string name="indent">Indent</string>
+    <string name="outdent">Outdent</string>
+    <string name="align_left">Align Left</string>
+    <string name="align_center">Align Center</string>
+    <string name="align_right">Align Right</string>
+    <string name="align_justify">Align Justify</string>
+    <string name="text_increase">Text Size Increase</string>
+    <string name="text_decrease">Text Size Decrease</string>
+    <string name="bullets">Bullets</string>
+    <string name="numbering">Numbering</string>
+    <string name="clear_all">Clear All</string>
+
+    <string name="want_to_save">சேமிக்க(save) வேண்டுமா?</string>
+    <string name="no_data">தரவு ஏதுமில்லை</string>
+    <string name="save_before_share">பகிர்வதற்கு (share) முன் கோப்பை (file) சேமிக்கவும்.</string>
+    <string name="save_before_print">அச்சிடுவதற்கு (print) முன் கோப்பை (file) சேமிக்கவும்.</string>
+    <string name="yes">ஆம்</string>
+    <string name="no">இல்லை</string>
+    <string name="yes_eng">Yes</string>
+    <string name="no_eng">No</string>
+
+    <string name="voice_typing">Voice Typing</string>
+    <string name="emoticons">Emoticons</string>
+    <string name="voice_typing_text">Voice Typing (குரல் தட்டச்சு) வசதியானது, நாம் பேசும் வார்த்தைகளை, எழுதப்பட்ட உரையாக மாற்றும், ஒரு அற்புதமான வசதியாகும். இதை செயல்படுத்த கீழே உள்ள பொத்தானை கிளிக் செய்யவும்.</string>
+    <string name="enable_voice">Enable Voice Typing</string>
+</resources>

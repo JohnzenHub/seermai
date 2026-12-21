@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".EditorFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gray"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/action_open"
+            style="@style/ImgBtnStyle"
+            android:contentDescription="@string/open"
+            android:src="@drawable/alphabet_o_icon" />
+
+        <TextView
+            android:id="@+id/txtDocName"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="8dp"
+            android:text="@string/untitled"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:fontFamily="@font/seermai_thamizh" />
+
+        <ImageButton
+            android:id="@+id/action_save"
+            style="@style/ImgBtnStyle"
+            android:contentDescription="@string/save"
+            android:src="@drawable/alphabet_s_icon" />
+
+        <ImageButton
+            android:id="@+id/action_print"
+            style="@style/ImgBtnStyle"
+            android:contentDescription="@string/print"
+            android:src="@drawable/ic_print" />
+
+        <ImageButton
+            android:id="@+id/action_share"
+            style="@style/ImgBtnStyle"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share" />
+
+        <ImageButton
+            android:id="@+id/action_close"
+            style="@style/ImgBtnStyle"
+            android:contentDescription="@string/close"
+            android:src="@drawable/ic_close" />
+
+    </LinearLayout>
+
+    <com.indianbrains.richeditor.RichEditor
+        android:id="@+id/editor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gray">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/action_undo"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/undo"
+                android:src="@drawable/ic_undo" />
+
+            <ImageButton
+                android:id="@+id/action_redo"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/redo"
+                android:src="@drawable/ic_redo" />
+
+            <ImageButton
+                android:id="@+id/action_bold"
+                style="@style/IconStyle"
+                android:padding="6dp"
+                android:contentDescription="@string/bold"
+                android:src="@drawable/ic_bold" />
+
+            <ImageButton
+                android:id="@+id/action_italic"
+                style="@style/IconStyle"
+                android:padding="6dp"
+                android:contentDescription="@string/italic"
+                android:src="@drawable/ic_italic" />
+
+            <ImageButton
+                android:id="@+id/action_underline"
+                style="@style/IconStyle"
+                android:padding="8dp"
+                android:contentDescription="@string/underline"
+                android:src="@drawable/ic_underline" />
+
+            <ImageButton
+                android:id="@+id/action_txt_color"
+                style="@style/IconStyle"
+                android:padding="8dp"
+                android:contentDescription="@string/txt_color"
+                android:src="@drawable/ic_text_color" />
+
+            <ImageButton
+                android:id="@+id/action_bg_color"
+                style="@style/IconStyle"
+                android:padding="8dp"
+                android:contentDescription="@string/bg_color"
+                android:src="@drawable/ic_fill_color" />
+
+            <ImageButton
+                android:id="@+id/action_increase"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/text_increase"
+                android:src="@drawable/font_size_increase" />
+
+            <ImageButton
+                android:id="@+id/action_decrease"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/text_decrease"
+                android:src="@drawable/font_size_decrease" />
+
+            <ImageButton
+                android:id="@+id/action_align_left"
+                style="@style/IconStyle"
+                android:contentDescription="@string/align_left"
+                android:src="@drawable/ic_left" />
+
+            <ImageButton
+                android:id="@+id/action_align_center"
+                style="@style/IconStyle"
+                android:contentDescription="@string/align_center"
+                android:src="@drawable/ic_center" />
+
+            <ImageButton
+                android:id="@+id/action_align_right"
+                style="@style/IconStyle"
+                android:contentDescription="@string/align_right"
+                android:src="@drawable/ic_right" />
+
+            <ImageButton
+                android:id="@+id/action_align_justify"
+                style="@style/IconStyle"
+                android:contentDescription="@string/align_justify"
+                android:src="@drawable/ic_justify" />
+
+            <ImageButton
+                android:id="@+id/action_indent"
+                style="@style/IconStyle"
+                android:contentDescription="@string/indent"
+                android:src="@drawable/ic_indent" />
+
+            <ImageButton
+                android:id="@+id/action_outdent"
+                style="@style/IconStyle"
+                android:contentDescription="@string/outdent"
+                android:src="@drawable/ic_outdent" />
+
+            <ImageButton
+                android:id="@+id/action_insert_bullets"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/bullets"
+                android:src="@drawable/ic_bullets" />
+
+            <ImageButton
+                android:id="@+id/action_insert_numbers"
+                style="@style/IconStyle"
+                android:padding="5dp"
+                android:contentDescription="@string/numbering"
+                android:src="@drawable/ic_numbering" />
+
+            <ImageButton
+                android:id="@+id/action_clear_all"
+                style="@style/IconStyle"
+                android:padding="6dp"
+                android:contentDescription="@string/clear_all"
+                android:src="@drawable/ic_delete" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</LinearLayout>

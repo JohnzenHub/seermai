@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_alignParentBottom="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/accessible_size"
+        android:orientation="horizontal"
+        android:background="@drawable/strip_background">
+
+        <com.indianbrains.seermaithamizh.uiutils.MyImageView
+            android:id="@+id/imgEmoticon"
+            android:layout_width="@dimen/accessible_size"
+            android:layout_height="@dimen/accessible_size"
+            android:backgroundTint="#F9F8FA"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:src="@drawable/smile_icon"
+            android:contentDescription="@string/emoticons" />
+
+        <LinearLayout
+            android:id="@+id/layoutSuggestions"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+
+        <com.indianbrains.seermaithamizh.uiutils.MyImageView
+            android:id="@+id/imgVoice"
+            android:layout_width="@dimen/accessible_size"
+            android:layout_height="@dimen/accessible_size"
+            android:backgroundTint="#F9F8FA"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:src="@drawable/ic_mic_off"
+            android:contentDescription="@string/voice_typing" />
+
+    </LinearLayout>
+
+    <android.inputmethodservice.KeyboardView
+        android:id="@+id/keyboardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/kb_background"
+        android:keyBackground="@drawable/key_background"
+        android:keyPreviewLayout="@layout/key_preview"
+        android:keyTextColor="@android:color/black"
+        android:keyTextSize="20sp"
+        android:paddingVertical="8dp">
+    </android.inputmethodservice.KeyboardView>
+
+    <androidx.emoji2.emojipicker.EmojiPickerView
+        android:id="@+id/emojiPickerView"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:background="@drawable/kb_background"
+        app:emojiGridColumns="9" />
+
+</LinearLayout>
